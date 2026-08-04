@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — Premium Tech & Workspace Curations</title>
+  <meta name="description" content="Discover curated high-end consumer technology, workspace furniture, and lifestyle audio components designed to elevate your daily routine.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="navigateTo('home')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+          <path d="M2 12h20"/>
+        </svg>
+        AURA
+      </a>
+      
+      <nav class="nav-menu" id="main-navigation">
+        <!-- Renders dynamically based on current user session roles in app.js -->
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Search bar -->
+        <div class="nav-search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="global-search" placeholder="Search products..." oninput="handleSearch(event)">
+        </div>
+
+        <!-- Light/Dark Mode Switcher -->
+        <button class="action-btn" id="theme-toggle-btn" title="Toggle Theme" onclick="toggleTheme()">
+          <!-- Sun Icon -->
+          <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <!-- Wishlist -->
+        <button class="action-btn" id="nav-wishlist-btn" title="View Wishlist" onclick="navigateTo('wishlist')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button class="action-btn" id="nav-cart-btn" title="View Shopping Cart" onclick="toggleCartDrawer(true)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Shell -->
+  <main>
+    
+    <!-- HOME SECTION -->
+    <section id="home-page" class="page-section active">
+      <!-- Hero Promotional Carousel -->
+      <div class="hero-slider">
+        
+        <!-- Slide 1 -->
+        <div class="hero-slide active" id="slide-1">
+          <div class="hero-content">
+            <span class="hero-badge">NEW RELEASE</span>
+            <h1 class="hero-title">Typing Reimagined</h1>
+            <p class="hero-description">The Aura Keystone Neo combines hot-swappable tactile switches with a precision solid American walnut frame. Engineered for enthusiasts.</p>
+            <button class="btn-primary" style="width: auto; padding: 0.8rem 2rem;" onclick="navigateToShopWithFilter('Workspace')">Explore Workspace</button>
+          </div>
+          <div class="hero-image-container">
+            <img src="assets/products/keyboard_1.png" alt="Keystone Neo Keyboard" class="hero-img" id="hero-img-1">
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide" id="slide-2">
+          <div class="hero-content">
+            <span class="hero-badge">BEST SELLER</span>
+            <h1 class="hero-title">Absolute Audio Purity</h1>
+            <p class="hero-description">Settle into comfort with Soundscape Max. Hybrid Active Noise Cancellation, dynamic 40mm drivers, and 40-hour wireless longevity.</p>
+            <button class="btn-primary" style="width: auto; padding: 0.8rem 2rem;" onclick="navigateToShopWithFilter('Audio')">Explore Audio</button>
+          </div>
+          <div class="hero-image-container">
+            <img src="assets/products/headphones_1.png" alt="Soundscape Max Headphones" class="hero-img" id="hero-img-2">
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <span class="hero-dot active" onclick="setHeroSlide(0)"></span>
+          <span class="hero-dot" onclick="setHeroSlide(1)"></span>
+        </div>
+      </div>
+
+      <!-- Categories quick navigation -->
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+      </div>
+      <div class="categories-quick">
+        <div class="category-card" onclick="navigateToShopWithFilter('Audio')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/>
+          </svg>
+          <h3>Audio Essentials</h3>
+        </div>
+        <div class="category-card" onclick="navigateToShopWithFilter('Wearables')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="7"/><path d="M12 9v3l1.5 1.5"/><path d="M16.51 5.51 18 4h-3.5L12 2 9.5 4H6l1.49 1.51"/><path d="M7.49 18.49 6 20h3.5l2.5 2 2.5-2H18l-1.49-1.51"/>
+          </svg>
+          <h3>Wearables</h3>
+        </div>
+        <div class="category-card" onclick="navigateToShopWithFilter('Workspace')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 18H20"/><path d="M12 2v16"/><path d="M8 6h8"/><path d="M10 10h4"/>
+          </svg>
+          <h3>Workspace Setup</h3>
+        </div>
+        <div class="category-card" onclick="navigateToShopWithFilter('Gaming')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="3"/>
+          </svg>
+          <h3>Gaming Setup</h3>
+        </div>
+      </div>
+
+      <!-- Featured grid -->
+      <div class="section-header">
+        <h2 class="section-title">Featured Curations</h2>
+        <a href="#" class="nav-link" onclick="navigateTo('shop')">View Full Catalog &rarr;</a>
+      </div>
+      <div class="products-grid" id="featured-products-grid">
+        <!-- Rendered Dynamically -->
+      </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="shop-page" class="page-section">
+      <div class="shop-container">
+        
+        <!-- Sidebar filters -->
+        <aside class="shop-sidebar">
+          
+          <div class="filter-group">
+            <h3 class="filter-title">Categories</h3>
+            <div class="filter-list">
+              <label class="filter-item">
+                <input type="checkbox" value="Audio" onchange="toggleCategoryFilter(event)"> Audio
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="Wearables" onchange="toggleCategoryFilter(event)"> Wearables
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="Workspace" onchange="toggleCategoryFilter(event)"> Workspace
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="Gaming" onchange="toggleCategoryFilter(event)"> Gaming
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Price Range</h3>
+            <div class="price-range-inputs">
+              <input type="number" id="price-min" placeholder="Min" oninput="handlePriceRangeChange()">
+              <span style="color: var(--text-secondary)">&mdash;</span>
+              <input type="number" id="price-max" placeholder="Max" oninput="handlePriceRangeChange()">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Ratings</h3>
+            <div class="filter-list">
+              <label class="filter-item">
+                <input type="checkbox" value="4" onchange="toggleRatingFilter(event)"> 4.0+ Stars
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="4.5" onchange="toggleRatingFilter(event)"> 4.5+ Stars
+              </label>
+            </div>
+          </div>
+
+          <button class="btn-primary" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary);" onclick="clearAllFilters()">
+            Clear Filters
+          </button>
+        </aside>
+
+        <!-- Product Grid Content -->
+        <div class="shop-content-area">
+          <div class="shop-content-header">
+            <span class="results-count" id="results-count">Showing 0 products</span>
+            <select class="sort-select" id="sort-selector" onchange="handleSortChange(event)">
+              <option value="default">Sort by: Relevance</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Average Rating</option>
+            </select>
+          </div>
+          
+          <div class="products-grid" id="shop-products-grid">
+            <!-- Rendered Dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISHLIST SECTION -->
+    <section id="wishlist-page" class="page-section">
+      <div class="section-header">
+        <h2 class="section-title">Your Wishlist</h2>
+      </div>
+      <div class="products-grid" id="wishlist-grid">
+        <!-- Rendered Dynamically -->
+      </div>
+    </section>
+
+    <!-- ORDERS SECTION -->
+    <section id="orders-page" class="page-section">
+      <div class="section-header">
+        <h2 class="section-title">Your Order History</h2>
+      </div>
+      <div class="orders-list" id="orders-container">
+        <!-- Rendered Dynamically -->
+      </div>
+    </section>
+
+    <!-- AUTHENTICATION SECTION (LOGIN/REGISTER) -->
+    <section id="auth-page" class="page-section">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab-btn active" id="tab-btn-login" onclick="switchAuthTab('login')">User Login</button>
+            <button class="auth-tab-btn" id="tab-btn-register" onclick="switchAuthTab('register')">Register Account</button>
+            <button class="auth-tab-btn" id="tab-btn-admin" onclick="switchAuthTab('admin')">Admin Portal</button>
+          </div>
+
+          <!-- User Login Form -->
+          <form id="user-login-form" class="auth-form-pane active" onsubmit="handleUserLogin(event)">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Log in to view orders, manage wishlist, and place secure purchases.</p>
+            <div class="form-group">
+              <label for="login-username">Username or Email</label>
+              <input type="text" id="login-username" required placeholder="Enter username or email">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top: 1.5rem;">Log In</button>
+          </form>
+
+          <!-- User Registration Form -->
+          <form id="user-register-form" class="auth-form-pane" onsubmit="handleUserRegister(event)">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Register to unlock cart collections, track shipments, and receive promo deals.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="reg-username">Username</label>
+                <input type="text" id="reg-username" required placeholder="johndoe">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" required placeholder="john@example.com">
+              </div>
+              <div class="form-group">
+                <label for="reg-phone">Phone Number</label>
+                <input type="tel" id="reg-phone" required placeholder="+1 (555) 000-0000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-address">Shipping Address</label>
+              <input type="text" id="reg-address" required placeholder="123 Aura Lane, San Francisco, CA 94103">
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top: 1.5rem;">Create Account</button>
+          </form>
+
+          <!-- Admin Login Form -->
+          <form id="admin-login-form" class="auth-form-pane" onsubmit="handleAdminLogin(event)">
+            <h2>Admin Credentials</h2>
+            <p class="auth-subtitle">Log in to add inventory products, view customer base, and manage order dispatches.</p>
+            <div class="form-group">
+              <label for="admin-email">Admin Email</label>
+              <input type="email" id="admin-email" required placeholder="admin@aura.com">
+            </div>
+            <div class="form-group">
+              <label for="admin-password">Password</label>
+              <input type="password" id="admin-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top: 1.5rem; background: var(--accent-gradient);">Access Admin Suite</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD SECTION -->
+    <section id="admin-dashboard-page" class="page-section">
+      <div class="section-header">
+        <h2 class="section-title">Admin Operational Overview</h2>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-lbl">Gross Revenue</div>
+          <div class="admin-stat-val" id="admin-total-revenue">$0.00</div>
+          <div class="admin-stat-desc">Includes COD + card transactions</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-lbl">Registered Customers</div>
+          <div class="admin-stat-val" id="admin-total-customers">0</div>
+          <div class="admin-stat-desc">Active customer records</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-lbl">Live Products</div>
+          <div class="admin-stat-val" id="admin-total-products">0</div>
+          <div class="admin-stat-desc">Active listings in catalog</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-lbl">Orders Placed</div>
+          <div class="admin-stat-val" id="admin-total-orders">0</div>
+          <div class="admin-stat-desc">Total checkout histories</div>
+        </div>
+      </div>
+
+      <!-- Category Sales Metrics -->
+      <div class="admin-chart-box" style="margin-top: 2rem;">
+        <h3 style="margin-bottom: 1.5rem;">Sales Distribution by Category</h3>
+        <div class="admin-chart-bars" id="admin-category-bars-container">
+          <!-- Injected dynamically in JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN ADD PRODUCT SECTION -->
+    <section id="admin-add-product-page" class="page-section">
+      <div class="section-header">
+        <h2 class="section-title">List New Product</h2>
+      </div>
+      <div class="admin-form-container">
+        <form id="admin-add-product-form" onsubmit="handleAdminAddProduct(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-name">Product Name</label>
+              <input type="text" id="prod-name" required placeholder="Aura Keycap Set">
+            </div>
+            <div class="form-group">
+              <label for="prod-category">Category</label>
+              <select id="prod-category" required>
+                <option value="Audio">Audio</option>
+                <option value="Wearables">Wearables</option>
+                <option value="Workspace">Workspace</option>
+                <option value="Gaming">Gaming</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-price">Selling Price ($)</label>
+              <input type="number" id="prod-price" step="0.01" required placeholder="149.99">
+            </div>
+            <div class="form-group">
+              <label for="prod-old-price">Original Price ($ - Blank if no discount)</label>
+              <input type="number" id="prod-old-price" step="0.01" placeholder="179.99">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="prod-desc">Product Description</label>
+            <textarea id="prod-desc" required placeholder="Describe the product details..." style="min-height: 100px; resize: vertical; background-color: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: var(--radius-sm); padding: 0.8rem; font-family: inherit; outline: none;"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-image-select">Image Mock / Asset Select</label>
+              <select id="prod-image-select">
+                <option value="1">Headphones Image (Asset 1)</option>
+                <option value="2">Smartwatch Image (Asset 2)</option>
+                <option value="3">Keyboard Image (Asset 3)</option>
+                <option value="4">Chair Image (Asset 4)</option>
+                <option value="5">Monitor Image (Asset 5)</option>
+                <option value="6">Smart Lightbars Image (Asset 6)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 1.5rem; width: auto; padding: 0.8rem 2.5rem;">Add Product to Catalog</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ADMIN ORDERS SECTION -->
+    <section id="admin-orders-page" class="page-section">
+      <div class="section-header">
+        <h2 class="section-title">Manage Customer Orders</h2>
+      </div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Shipping Address</th>
+              <th>Total ($)</th>
+              <th>Payment Mode</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-table-body">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADMIN CUSTOMERS SECTION -->
+    <section id="admin-customers-page" class="page-section">
+      <div class="section-header">
+        <h2 class="section-title">Registered Customer Database</h2>
+      </div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>Username</th>
+              <th>Email Address</th>
+              <th>Phone Number</th>
+              <th>Default Address</th>
+            </tr>
+          </thead>
+          <tbody id="admin-customers-table-body">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sliding Cart Drawer Overlay/Container -->
+  <div class="modal-overlay" id="cart-drawer-overlay" onclick="toggleCartDrawer(false)">
+    <div class="cart-drawer" onclick="event.stopPropagation()">
+      <div class="cart-header">
+        <h2 class="cart-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          Shopping Bag
+        </h2>
+        <button class="cart-close-btn" onclick="toggleCartDrawer(false)">&times;</button>
+      </div>
+
+      <div class="cart-items-list" id="cart-drawer-items">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="coupon-row">
+          <input type="text" id="coupon-code" placeholder="Enter coupon (e.g. AURA10)">
+          <button onclick="applyCoupon()">Apply</button>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row" id="discount-row" style="display: none; color: var(--success)">
+          <span>Discount (10%)</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Shipping</span>
+          <span id="cart-shipping">Free</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        
+        <button class="btn-primary checkout-btn" onclick="openCheckoutWizard()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="product-detail-modal" onclick="closeProductModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeProductModal()">&times;</button>
+      
+      <div class="product-detail-layout" id="product-modal-content">
+        <!-- Rendered Dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Wizard Modal -->
+  <div class="modal-overlay" id="checkout-modal" onclick="closeCheckoutWizard()">
+    <div class="modal-content" style="max-width: 900px;" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeCheckoutWizard()">&times;</button>
+      
+      <div style="padding: 3rem;">
+        <!-- Steps Header -->
+        <div class="checkout-steps">
+          <div class="step-indicator active" id="step-indicator-shipping">
+            <div class="step-circle">1</div>
+            <span class="step-label">Shipping</span>
+          </div>
+          <div class="step-indicator" id="step-indicator-payment">
+            <div class="step-circle">2</div>
+            <span class="step-label">Payment</span>
+          </div>
+          <div class="step-indicator" id="step-indicator-success">
+            <div class="step-circle">3</div>
+            <span class="step-label">Review</span>
+          </div>
+        </div>
+
+        <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)">
+          
+          <!-- STEP 1: SHIPPING INFORMATION -->
+          <div class="checkout-form-container" id="checkout-step-shipping">
+            <div class="form-inputs">
+              <h3 style="font-weight: 800; font-size: 1.3rem;">Shipping Address</h3>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ship-first-name">First Name</label>
+                  <input type="text" id="ship-first-name" required placeholder="John">
+                </div>
+                <div class="form-group">
+                  <label for="ship-last-name">Last Name</label>
+                  <input type="text" id="ship-last-name" required placeholder="Doe">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ship-address">Street Address</label>
+                <input type="text" id="ship-address" required placeholder="123 Aura Lane">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ship-city">City</label>
+                  <input type="text" id="ship-city" required placeholder="San Francisco">
+                </div>
+                <div class="form-group">
+                  <label for="ship-state">State / Province</label>
+                  <input type="text" id="ship-state" required placeholder="CA">
+                </div>
+                <div class="form-group">
+                  <label for="ship-zip">ZIP / Postal Code</label>
+                  <input type="text" id="ship-zip" required placeholder="94103">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ship-email">Email Address</label>
+                <input type="email" id="ship-email" required placeholder="johndoe@example.com">
+              </div>
+
+              <button type="button" class="btn-primary" style="margin-top: 1rem;" onclick="advanceCheckoutStep('payment')">
+                Continue to Payment
+              </button>
+            </div>
+
+            <!-- Order subtotal box -->
+            <div class="checkout-summary-box">
+              <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Order Summary</h3>
+              <div class="summary-items-list" id="checkout-summary-items">
+                <!-- Injected via JS -->
+              </div>
+              <div class="summary-item-row" style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">$0.00</span>
+              </div>
+              <div class="summary-item-row" id="checkout-discount-row" style="display: none; color: var(--success); margin-top: 0.5rem;">
+                <span>Discount</span>
+                <span id="checkout-discount">-$0.00</span>
+              </div>
+              <div class="summary-item-row" style="margin-top: 0.5rem;">
+                <span>Shipping</span>
+                <span>Free</span>
+              </div>
+              <div class="summary-item-row" style="margin-top: 1rem; border-top: 1px dashed var(--border-color); padding-top: 1rem; font-size: 1.1rem; font-weight: 800;">
+                <span>Total</span>
+                <span id="checkout-total">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: PAYMENT METHOD -->
+          <div class="checkout-form-container" id="checkout-step-payment" style="display: none;">
+            <div class="form-inputs">
+              <h3 style="font-weight: 800; font-size: 1.3rem;">Payment Information</h3>
+              
+              <div class="form-group">
+                <label>Payment Method</label>
+                <select id="checkout-payment-method" onchange="toggleCheckoutPaymentMethod(this.value)" style="margin-bottom: 0.5rem;">
+                  <option value="card">Credit or Debit Card</option>
+                  <option value="cod">Cash on Delivery (COD)</option>
+                </select>
+              </div>
+
+              <div id="credit-card-inputs-wrapper">
+                <div class="form-group">
+                  <label for="pay-card-name">Cardholder Name</label>
+                  <input type="text" id="pay-card-name" required placeholder="JOHN DOE" oninput="updateCardPreview()">
+                </div>
+
+                <div class="form-group">
+                  <label for="pay-card-number">Card Number</label>
+                  <input type="text" id="pay-card-number" required placeholder="4000 1234 5678 9010" maxlength="19" oninput="formatCardNumber(event); updateCardPreview()">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="pay-card-expiry">Expiration Date</label>
+                    <input type="text" id="pay-card-expiry" required placeholder="MM/YY" maxlength="5" oninput="formatCardExpiry(event); updateCardPreview()">
+                  </div>
+                  <div class="form-group">
+                    <label for="pay-card-cvv">CVV</label>
+                    <input type="text" id="pay-card-cvv" required placeholder="123" maxlength="4" onfocus="flipCard(true)" onblur="flipCard(false)" oninput="updateCardPreview()">
+                  </div>
+                </div>
+              </div>
+
+              <div id="cod-inputs-wrapper" style="display: none; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); padding: 1.5rem; border-radius: var(--radius-md); text-align: center; margin-bottom: 0.5rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" stroke="var(--success)" stroke-width="2" viewBox="0 0 24 24" style="margin: 0 auto 0.75rem auto; display: block;">
+                  <rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>
+                </svg>
+                <h4 style="color: var(--success); font-weight: 700; margin-bottom: 0.25rem;">Cash on Delivery Selected</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">No credit card is required. You will pay in full via cash once the package is hand-delivered to your shipping address.</p>
+              </div>
+
+              <div class="form-row" style="gap: 1.5rem; margin-top: 1rem;">
+                <button type="button" class="btn-primary" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary);" onclick="advanceCheckoutStep('shipping')">
+                  Back to Shipping
+                </button>
+                <button type="submit" class="btn-primary" id="checkout-submit-btn">
+                  Pay Now
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Visualizer column -->
+            <div class="card-preview-container" id="credit-card-preview-wrapper">
+              <div class="credit-card" id="credit-card-preview">
+                <div class="card-inner">
+                  <!-- Front Side -->
+                  <div class="card-front">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                      <div class="card-chip"></div>
+                      <span class="card-brand">AURA Premium</span>
+                    </div>
+                    <div class="card-number" id="preview-card-number">•••• •••• •••• ••••</div>
+                    <div class="card-bottom-row">
+                      <div class="card-holder">
+                        <span class="card-lbl">Cardholder</span>
+                        <span class="card-val" id="preview-card-holder">John Doe</span>
+                      </div>
+                      <div class="card-exp">
+                        <span class="card-lbl">Expires</span>
+                        <span class="card-val" id="preview-card-expiry">MM/YY</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Back Side -->
+                  <div class="card-back">
+                    <div class="card-magnetic-strip"></div>
+                    <div class="card-signature-area">
+                      <span id="preview-card-cvv">•••</span>
+                    </div>
+                    <span style="font-size: 0.6rem; color: rgba(255,255,255,0.4); text-align: center; padding: 0 1.5rem;">This simulator represents a secure mock financial authorization connected to the Aura payment processing API. No real funds are transferred.</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="payment-methods-logos">
+                <!-- Visa Logo -->
+                <svg viewBox="0 0 24 15" width="40" height="25" fill="#f8fafc"><path d="M19.8 1.1h-2.1L15 11l-.8-4.4c-.1-.7-.7-1.3-1.4-1.3H9.4L9 6.2c.9.2 1.8.6 2.4 1.1l-1.6 6.3h2.6l3.9-9.5 1.5 7.7 2.2-7.7h2.2L20.2 11h-2.1l1.7-9.9Z"/></svg>
+                <!-- Mastercard Logo -->
+                <svg viewBox="0 0 24 15" width="40" height="25"><circle cx="9" cy="7.5" r="6" fill="#eb001b" opacity="0.85"/><circle cx="15" cy="7.5" r="6" fill="#f79e1b" opacity="0.85"/><path d="M12 2.1c1.5 1.3 2.5 3.3 2.5 5.4s-1 4.1-2.5 5.4c-1.5-1.3-2.5-3.3-2.5-5.4s1-4.1 2.5-5.4" fill="#ff5f00"/></svg>
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- STEP 3: API PROCESSING AND SUCCESS SCREEN -->
+        <div class="checkout-loading-screen" id="checkout-step-success">
+          
+          <!-- Loading Stage -->
+          <div id="checkout-loading-elements" class="checkout-loading-screen active" style="padding: 0;">
+            <div class="spinner"></div>
+            <h3 style="font-weight: 800; font-size: 1.4rem;">Authorizing Secure Payment</h3>
+            <p style="color: var(--text-secondary); max-width: 400px;">Please wait while we establish a secure socket connection and run verification checks with the banking network APIs.</p>
+          </div>
+
+          <!-- Success Stage -->
+          <div id="checkout-success-elements" class="checkout-loading-screen" style="padding: 0;">
+            <div class="success-checkmark" id="checkout-success-checkmark">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 style="font-weight: 800; font-size: 1.8rem; margin-top: 1rem;">Order Authorized Successfully!</h3>
+            <p style="color: var(--text-secondary); max-width: 450px;">Thank you for shopping at Aura. Your card transaction has been securely authorized, and a confirmation email has been dispatched. You can track this under your Orders dashboard.</p>
+            <button class="btn-primary" style="width: auto; padding: 0.8rem 2.5rem; margin-top: 1.5rem;" onclick="finishCheckout()">
+              View Order History
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-layout">
+      <div class="footer-info">
+        <h2 class="footer-logo">AURA</h2>
+        <p class="footer-desc">Crafting premium workspace gear, responsive acoustic devices, and lifestyle wearable technology designed for high-focus routines.</p>
+      </div>
+      <div class="footer-links-col">
+        <h3 class="footer-title">Products</h3>
+        <div class="footer-links">
+          <a href="#" onclick="navigateToShopWithFilter('Audio')">Audio Elements</a>
+          <a href="#" onclick="navigateToShopWithFilter('Workspace')">Workspace setup</a>
+          <a href="#" onclick="navigateToShopWithFilter('Wearables')">Smart wearables</a>
+          <a href="#" onclick="navigateToShopWithFilter('Gaming')">Gaming consoles</a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h3 class="footer-title">Customer Care</h3>
+        <div class="footer-links">
+          <a href="#">Contact Support</a>
+          <a href="#">Shipping Policy</a>
+          <a href="#">Secure Payments</a>
+          <a href="#">Returns & Exchanges</a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h3 class="footer-title">Security & APIs</h3>
+        <p class="footer-desc" style="font-size: 0.85rem;">All checkout flows simulate bank-grade encryption layers and secure webhook notifications. Payment processes are fully isolated from storage APIs.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Aura Design Lab. All rights reserved.</span>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Toast Order Placed Notification -->
+  <div class="toast-notification-overlay" id="order-success-toast" onclick="closeOrderToast()">
+    <div class="toast-notification-card" onclick="event.stopPropagation()">
+      <div class="toast-success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="toast-content">
+        <h4 id="toast-title">Order Placed Successfully!</h4>
+        <p id="toast-msg">Thank you for shopping at Aura.</p>
+      </div>
+      <button class="toast-close" onclick="closeOrderToast()">&times;</button>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
